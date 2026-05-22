@@ -1,0 +1,91 @@
+# =========================================
+# Angel's Bakery London — .htaccess (Hostinger)
+# Cache, compressão, segurança e WebP fallback
+# Desenvolvido por Zebubit Assessoria · zebubit.com.br
+# =========================================
+
+# ---- Charset padrão ----
+AddDefaultCharset UTF-8
+
+# ---- Compressão GZIP ----
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript
+  AddOutputFilterByType DEFLATE application/javascript application/x-javascript application/json
+  AddOutputFilterByType DEFLATE application/xml application/rss+xml application/atom+xml
+  AddOutputFilterByType DEFLATE image/svg+xml font/ttf font/otf application/x-font-ttf
+</IfModule>
+
+# ---- Cache do navegador ----
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault                              "access plus 1 month"
+
+  # HTML — pouco cache para refletir mudanças
+  ExpiresByType text/html                     "access plus 1 hour"
+
+  # CSS e JS
+  ExpiresByType text/css                      "access plus 1 year"
+  ExpiresByType application/javascript        "access plus 1 year"
+  ExpiresByType text/javascript               "access plus 1 year"
+
+  # Imagens
+  ExpiresByType image/webp                    "access plus 1 year"
+  ExpiresByType image/jpeg                    "access plus 1 year"
+  ExpiresByType image/png                     "access plus 1 year"
+  ExpiresByType image/svg+xml                 "access plus 1 year"
+  ExpiresByType image/x-icon                  "access plus 1 year"
+
+  # Fontes
+  ExpiresByType font/woff                     "access plus 1 year"
+  ExpiresByType font/woff2                    "access plus 1 year"
+  ExpiresByType application/font-woff         "access plus 1 year"
+  ExpiresByType application/font-woff2        "access plus 1 year"
+</IfModule>
+
+# ---- MIME types ----
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType application/json .json
+</IfModule>
+
+# ---- Cabeçalhos de segurança ----
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+
+  # Cache-Control reforço para assets estáticos
+  <FilesMatch "\.(webp|jpg|jpeg|png|gif|ico|css|js|woff2|woff|ttf|svg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # HTML sem cache agressivo
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=3600, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# ---- HTTPS forçado ----
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+  # Remove .html da URL (URLs amigáveis)
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}\.html -f
+  RewriteRule ^(.*)$ $1.html [L]
+</IfModule>
+
+# ---- Bloqueio de acesso a arquivos sensíveis ----
+<FilesMatch "(^\.htaccess|^\.htpasswd|^\.git|composer\.json|package\.json|README\.md|README\.txt)$">
+  Require all denied
+</FilesMatch>
+
+# ---- Página de erro 404 ----
+ErrorDocument 404 /index.html
+
+# ---- Desabilita listagem de diretórios ----
+Options -Indexes

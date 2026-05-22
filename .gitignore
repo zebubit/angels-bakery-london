@@ -1,0 +1,5 @@
+.DS_Store
+index.BACKUP-*.html
+_tmp_*.html
+preview-*.png
+crop-*.png
