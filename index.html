@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Angel's Bakery London | Sabores do Brasil no Coração de Londres</title>
+<link rel="icon" type="image/png" href="assets/img/logo.png">
+<link rel="apple-touch-icon" href="assets/img/logo.png">
 <meta name="description" content="Padaria brasileira artesanal em Londres desde 2021. Pão francês, coxinha, pão de queijo, doces e muito mais. Seven Sisters Rd, London N15.">
 <meta name="keywords" content="padaria brasileira Londres, Brazilian bakery London, pão de queijo London, coxinha London, Angel's Bakery">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,9 +50,9 @@
   }
   #loader.hidden { opacity: 0; visibility: hidden; }
   .loader-logo {
-    font-family: 'Pinyon Script', cursive;
-    font-size: 4rem;
-    color: var(--gold);
+    width: 132px;
+    height: auto;
+    display: block;
     animation: pulseGold 1.5s ease-in-out infinite;
   }
   .loader-bar {
@@ -84,12 +86,17 @@
     box-shadow: 0 1px 0 rgba(201,168,92,0.15);
   }
   .nav-logo {
-    font-family: 'Pinyon Script', cursive;
-    font-size: 2.2rem;
-    color: var(--gold);
+    display: flex;
+    align-items: center;
     text-decoration: none;
-    letter-spacing: 0.02em;
   }
+  .nav-logo img {
+    height: 54px;
+    width: auto;
+    display: block;
+    transition: height 0.4s ease;
+  }
+  nav.scrolled .nav-logo img { height: 44px; }
   .nav-links {
     display: flex;
     gap: 2.5rem;
@@ -956,12 +963,14 @@
     border-bottom: 1px solid rgba(201,168,92,0.1);
   }
   .footer-brand .logo {
-    font-family: 'Pinyon Script', cursive;
-    font-size: 3rem;
-    color: var(--gold);
-    text-decoration: none;
     display: block;
-    margin-bottom: 1rem;
+    width: fit-content;
+    margin-bottom: 1.2rem;
+  }
+  .footer-brand .logo img {
+    width: 104px;
+    height: auto;
+    display: block;
   }
   .footer-tagline {
     font-size: 0.82rem;
@@ -1210,6 +1219,8 @@
   }
   @media (max-width: 640px) {
     .hero-h1 { font-size: 2.6rem; }
+    .nav-logo img { height: 46px; }
+    nav.scrolled .nav-logo img { height: 42px; }
     .products-grid { grid-template-columns: 1fr; }
     .review-card { flex: 0 0 100%; }
     .dif-grid { grid-template-columns: 1fr; }
@@ -1229,7 +1240,7 @@
 
 <!-- LOADER -->
 <div id="loader">
-  <div class="loader-logo">Angel's Bakery</div>
+  <img class="loader-logo" src="assets/img/logo.png" alt="Angel's Bakery">
   <div class="loader-bar"><div class="loader-fill"></div></div>
 </div>
 
@@ -1269,7 +1280,7 @@
 
 <!-- NAV -->
 <nav id="nav">
-  <a href="#" class="nav-logo">Angel's</a>
+  <a href="#" class="nav-logo" aria-label="Angel's Bakery"><img src="assets/img/logo.png" alt="Angel's Bakery"></a>
   <ul class="nav-links">
     <li><a href="#about" data-i18n="nav.about">A Padaria</a></li>
     <li><a href="#products" data-i18n="nav.menu">Cardápio</a></li>
@@ -1651,7 +1662,7 @@
 <footer>
   <div class="footer-grid">
     <div class="footer-brand">
-      <a href="#" class="logo">Angel's</a>
+      <a href="#" class="logo" aria-label="Angel's Bakery"><img src="assets/img/logo.png" alt="Angel's Bakery"></a>
       <p class="footer-tagline" data-i18n="footer.tagline">A autenticidade brasileira no coração de Londres, desde 2021.</p>
       <div class="footer-social">
         <a href="https://instagram.com/angels_bakeryuk" target="_blank" class="social-icon" aria-label="Instagram"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
